@@ -1,0 +1,85 @@
+<h2>TradeMind — Recommended Roadmap</h2>
+<p class="subtitle">12 phases decomposed into 6 milestones. Dependencies flow downward. We design + build one milestone at a time.</p>
+
+<div class="section" style="margin-top:1.5rem">
+  <span class="label">Why decompose</span>
+  <p style="margin-top:.5rem;opacity:.85">Each phase builds on the last (custom fields → trades → analytics → psychology). One giant spec would be brittle. Small milestones ship, get reviewed, then inform the next.</p>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:1rem;margin-top:1.5rem">
+
+  <!-- M1 -->
+  <div style="border:1px solid #3b82f6;border-radius:14px;padding:1.1rem 1.2rem;background:linear-gradient(135deg,rgba(59,130,246,.12),rgba(147,51,234,.08));box-shadow:0 0 0 1px rgba(59,130,246,.15) inset">
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.5rem">
+      <div>
+        <span class="label" style="color:#60a5fa">Milestone 1 · Starting now</span>
+        <h3 style="margin:.25rem 0 0">Foundation &amp; Design System</h3>
+      </div>
+      <span style="font-size:.75rem;padding:.3rem .7rem;border-radius:999px;background:rgba(59,130,246,.2);color:#93c5fd">Phases 1 + 2</span>
+    </div>
+    <p style="margin:.6rem 0 0;opacity:.85">Next.js scaffold, Prisma + Postgres, NextAuth (email/password), 5 core pages, and a full reusable design system. Every later milestone inherits these components — so we do them once, properly.</p>
+  </div>
+
+  <!-- M2 -->
+  <div style="border:1px solid rgba(148,163,184,.25);border-radius:14px;padding:1.1rem 1.2rem;background:rgba(148,163,184,.04)">
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.5rem">
+      <div>
+        <span class="label">Milestone 2</span>
+        <h3 style="margin:.25rem 0 0">Custom Fields &amp; Trade Journal Core</h3>
+      </div>
+      <span style="font-size:.75rem;padding:.3rem .7rem;border-radius:999px;background:rgba(148,163,184,.12);opacity:.8">Phases 3 + 4 + 5</span>
+    </div>
+    <p style="margin:.6rem 0 0;opacity:.75">Dynamic Field Engine (the platform's heart), the spreadsheet-like Trade Journal that renders those fields, and screenshot management. After this, users can fully record a trade.</p>
+  </div>
+
+  <!-- M3 -->
+  <div style="border:1px solid rgba(148,163,184,.25);border-radius:14px;padding:1.1rem 1.2rem;background:rgba(148,163,184,.04)">
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.5rem">
+      <div>
+        <span class="label">Milestone 3</span>
+        <h3 style="margin:.25rem 0 0">Analytics &amp; Dashboard</h3>
+      </div>
+      <span style="font-size:.75rem;padding:.3rem .7rem;border-radius:999px;background:rgba(148,163,184,.12);opacity:.8">Phases 6 + 7</span>
+    </div>
+    <p style="margin:.6rem 0 0;opacity:.75">The premium dashboard with KPI widgets + charts, and the differentiator: a Dynamic Analytics Engine that auto-generates stats for <em>any</em> custom field.</p>
+  </div>
+
+  <!-- M4 -->
+  <div style="border:1px solid rgba(148,163,184,.25);border-radius:14px;padding:1.1rem 1.2rem;background:rgba(148,163,184,.04)">
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.5rem">
+      <div>
+        <span class="label">Milestone 4</span>
+        <h3 style="margin:.25rem 0 0">Personalization</h3>
+      </div>
+      <span style="font-size:.75rem;padding:.3rem .7rem;border-radius:999px;background:rgba(148,163,184,.12);opacity:.8">Phases 8 + 9</span>
+    </div>
+    <p style="margin:.6rem 0 0;opacity:.75">Drag-and-drop dashboard builder (Notion/Grafana style) and Psychology Tracking with heatmaps &amp; radar charts — both built on the analytics engine.</p>
+  </div>
+
+  <!-- M5 -->
+  <div style="border:1px solid rgba(148,163,184,.25);border-radius:14px;padding:1.1rem 1.2rem;background:rgba(148,163,184,.04)">
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.5rem">
+      <div>
+        <span class="label">Milestone 5</span>
+        <h3 style="margin:.25rem 0 0">Data Ingestion &amp; AI</h3>
+      </div>
+      <span style="font-size:.75rem;padding:.3rem .7rem;border-radius:999px;background:rgba(148,163,184,.12);opacity:.8">Phases 10 + 11</span>
+    </div>
+    <p style="margin:.6rem 0 0;opacity:.75">Broker Import (MT4/MT5/CSV) with mapping &amp; duplicate detection, and the AI Insights Engine with an abstracted service layer.</p>
+  </div>
+
+  <!-- M6 -->
+  <div style="border:1px solid rgba(148,163,184,.25);border-radius:14px;padding:1.1rem 1.2rem;background:rgba(148,163,184,.04)">
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.5rem">
+      <div>
+        <span class="label">Milestone 6</span>
+        <h3 style="margin:.25rem 0 0">Launch Polish</h3>
+      </div>
+      <span style="font-size:.75rem;padding:.3rem .7rem;border-radius:999px;background:rgba(148,163,184,.12);opacity:.8">Phase 12</span>
+    </div>
+    <p style="margin:.6rem 0 0;opacity:.75">The M1 landing shell gets elevated to Apple/Linear-level polish with real content, animations, and conversion focus.</p>
+  </div>
+
+</div>
+
+<p class="subtitle" style="margin-top:1.5rem">Review the decomposition in the terminal →</p>
