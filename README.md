@@ -1,36 +1,127 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# TradeMind
 
-## Getting Started
+A trading journal & analytics platform. Record trades, upload screenshots, track psychology, and discover patterns in your performance.
 
-First, run the development server:
+> **Status:** Milestone 1 — Foundation & Design System. Later milestones (trade journal, analytics, psychology, broker import, AI) are sequenced in `docs/superpowers/specs/`.
+
+## Tech stack
+
+Next.js 16 (App Router) · TypeScript · Tailwind v4 · Prisma 7 · PostgreSQL (Neon) · NextAuth v5 · Zustand · TanStack React Query · Recharts · Zod · Vitest
+
+## Prerequisites
+
+- Node.js 20+
+- npm
+- A [Neon](https://neon.tech) account (free tier works)
+
+## Getting started
+
+### 1. Install dependencies
+
+```bash
+npm install
+```
+
+### 2. Create the database (Neon, no Docker)
+
+1. Sign in to [Neon](https://neon.tech) and create a project named `trademind`.
+2. In the project, create two branches: `main` (production) and `dev` (local development).
+3. On the **dev** branch, open "Connect" and copy the **pooled** connection string (it contains `-pooler`). It looks like:
+   ```
+   postgres://user:password@ep-xxx-pooler.dev.region.aws.neon.tech/trademind?sslmode=require
+   ```
+
+### 3. Configure environment
+
+Copy `.env.example` to `.env` and fill in:
+
+```bash
+cp .env.example .env
+```
+
+| Variable | Value |
+|---|---|
+| `DATABASE_URL` | Neon **dev** branch pooled connection string |
+| `AUTH_SECRET` | Output of `openssl rand -base64 32` |
+| `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` | Optional — see below |
+| `NEXT_PUBLIC_GOOGLE_ENABLED` | `false` unless Google is configured |
+| `NEXT_PUBLIC_APP_URL` | `http://localhost:3000` |
+
+### 4. Apply the schema and seed
+
+```bash
+npm run db:push    # create tables on the dev branch
+npm run db:seed    # create demo user: demo@trademind.app / password123
+```
+
+### 5. Run the dev server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000. Log in at `/login` with `demo@trademind.app` / `password123`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Optional: enable Google sign-in
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. In [Google Cloud Console](https://console.cloud.google.com), create an OAuth 2.0 Client ID.
+2. Add an authorized redirect URI: `http://localhost:3000/api/auth/callback/google` (and your prod URL later).
+3. Set `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, and `NEXT_PUBLIC_GOOGLE_ENABLED=true` in `.env`.
+4. Restart the dev server. The "Continue with Google" button appears automatically.
 
-## Learn More
+## Scripts
 
-To learn more about Next.js, take a look at the following resources:
+| Command | Purpose |
+|---|---|
+| `npm run dev` | Start the dev server |
+| `npm run build` | Production build |
+| `npm run start` | Run the production build |
+| `npm run lint` | ESLint |
+| `npm test` | Run the Vitest suite once |
+| `npm run test:watch` | Vitest in watch mode |
+| `npm run db:push` | Apply schema to the DB (schema-first) |
+| `npm run db:migrate` | Create a migration |
+| `npm run db:seed` | Seed the demo user |
+| `npm run db:studio` | Open Prisma Studio |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Design system
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Browse the Terminal Pro component library at `/dev/ui` in development.
 
-## Deploy on Vercel
+## Deployment (Vercel + Neon)
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+1. Push this repo to GitHub.
+2. In [Vercel](https://vercel.com), import the repository. The framework (Next.js) is auto-detected.
+3. Add environment variables in Vercel → Settings → Environment Variables:
+   - `DATABASE_URL` — Neon **main** branch pooled connection string.
+   - `AUTH_SECRET` — `openssl rand -base64 32`.
+   - `NEXT_PUBLIC_APP_URL` — your Vercel URL.
+   - (Optional) `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `NEXT_PUBLIC_GOOGLE_ENABLED=true`.
+4. In Google Cloud Console, add the production redirect URI: `https://<your-app>.vercel.app/api/auth/callback/google`.
+5. Deploy. The `postinstall` hook runs `prisma generate`. On first deploy, apply the schema to the `main` branch:
+   ```bash
+   DATABASE_URL="<main-branch-pooled-url>" npm run db:push
+   DATABASE_URL="<main-branch-pooled-url>" npm run db:seed
+   ```
+   (Run locally against the prod connection string, once.)
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Project structure
+
+```
+src/
+├── app/
+│   ├── (marketing)/    Public landing
+│   ├── (auth)/         Login & register
+│   ├── (app)/          Protected dashboard & settings
+│   ├── dev/ui/         Design system showcase (dev only)
+│   └── api/auth/       NextAuth + register/password/account
+├── components/{ui,auth,app,marketing}/
+├── lib/                prisma, auth, utils, validations
+├── providers/          React Query, Session
+├── stores/             Zustand UI store
+└── types/
+```
+
+## License
+
+Proprietary. All rights reserved.
