@@ -97,7 +97,7 @@ export default function DevUIPage() {
                 <TR>
                   <TH>Symbol</TH>
                   <TH>Direction</TH>
-                  <TH mono>P&amp;L</TH>
+                  <TH>P&amp;L</TH>
                   <TH>Status</TH>
                 </TR>
               </THead>
